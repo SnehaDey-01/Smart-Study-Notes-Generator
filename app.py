@@ -312,7 +312,7 @@ def main():
                 gemini_model = None
                 if "api_key" in locals() and api_key:
                     try:
-                        gemini_model = genai.GenerativeModel("models/gemini-2.5-pro")
+                        gemini_model = genai.GenerativeModel("models/gemini-1.5-flash")
                     except Exception:
                         gemini_model = None
                 st.session_state.quiz_questions = generate_questions_from_notes(st.session_state.study_notes, gemini_model)
@@ -349,7 +349,7 @@ def main():
 
     if "study_notes" in st.session_state:
         pdf_file = create_pdf(st.session_state.video_title, st.session_state.study_notes)
-        st.download_button("⬇ Download PDF", data=pdf_file, file_name="study_notes.pdf", mime="application/pdf")
+        st.download_button("⬇ Download PDF", data=pdf_file, file_name="study_notes_with_quiz.pdf", mime="application/pdf")
 
 if __name__ == "__main__":
     main()
